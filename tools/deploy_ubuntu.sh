@@ -173,8 +173,10 @@ if [[ -z "$PYTHON_BIN" ]]; then
   log "System Python is older than 3.11; installing CPython 3.12 via uv"
   run_as_service python3 -m pip install --user uv
   UV_BIN="$SERVICE_HOME/.local/bin/uv"
-  run_as_service "$UV_BIN" python install 3.12
-  PYTHON_BIN="$(run_as_service "$UV_BIN" python find 3.12)"
+  # Run uv from the service home: it searches cwd ancestors for uv.toml, and
+  # the invoking user's home (e.g. /home/<admin>) is not readable by the service.
+  (cd "$SERVICE_HOME" && run_as_service "$UV_BIN" python install 3.12)
+  PYTHON_BIN="$(cd "$SERVICE_HOME" && run_as_service "$UV_BIN" python find 3.12)"
 fi
 [[ -n "$PYTHON_BIN" && -x "$PYTHON_BIN" ]] || { echo "ERROR: no Python >= 3.11 interpreter available" >&2; exit 1; }
 echo "using $($PYTHON_BIN --version 2>&1) at $PYTHON_BIN"
