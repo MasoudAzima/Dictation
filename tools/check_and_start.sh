@@ -63,6 +63,16 @@ KEY_FILE="$SERVER_DIR/studio.key"
 if [[ -z "$SERVER_IP" ]]; then
   SERVER_IP="$(hostname -I | awk '{print $1}')"
 fi
+# Trust every local IPv4 the server answers on, not just the primary one,
+# so the studio page also loads via a second NIC/IP from another segment.
+ALLOWED_HOSTS=""
+for _ip in $SERVER_IP $(hostname -I 2>/dev/null); do
+  case ",$ALLOWED_HOSTS," in
+    *",$_ip,"*) ;;
+    *) ALLOWED_HOSTS="${ALLOWED_HOSTS:+$ALLOWED_HOSTS,}$_ip" ;;
+  esac
+done
+ALLOWED_HOSTS="${ALLOWED_HOSTS:-127.0.0.1}"
 
 PASS=0; FAIL=0
 ok()   { echo "PASS  $*"; PASS=$((PASS + 1)); }
@@ -104,7 +114,7 @@ fi
 
 # --- start services ----------------------------------------------------------------
 start_studio() {
-  local args=(--host 0.0.0.0 --port "$STUDIO_PORT" --allowed-hosts "$SERVER_IP")
+  local args=(--host 0.0.0.0 --port "$STUDIO_PORT" --allowed-hosts "$ALLOWED_HOSTS")
   if [[ "$USE_HTTPS" -eq 1 ]]; then
     args+=(--certfile "$CERT_FILE" --keyfile "$KEY_FILE")
   fi
