@@ -16,8 +16,9 @@
 set -uo pipefail
 
 APP_DIR="/opt/Dictation"
-if [[ -f "$(dirname "$(dirname "${BASH_SOURCE[0]}")")/server/requirements.txt" ]]; then
-  APP_DIR="$(dirname "$(dirname "${BASH_SOURCE[0]}")")"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -f "$(dirname "$SCRIPT_DIR")/server/requirements.txt" ]]; then
+  APP_DIR="$(dirname "$SCRIPT_DIR")"
 fi
 SERVICE_USER="hisstt"
 SERVICE_HOME="/var/lib/$SERVICE_USER"
@@ -48,6 +49,12 @@ if [[ "$(id -u)" -ne 0 ]]; then
   echo "root required; re-running with sudo..." >&2
   exec sudo -- bash "$0" "$@"
 fi
+
+# systemd-run needs an absolute WorkingDirectory.
+case "$APP_DIR" in
+  /*) ;;
+  *) APP_DIR="$PWD/$APP_DIR" ;;
+esac
 
 SERVER_DIR="$APP_DIR/server"
 VENV_PY="$SERVER_DIR/.venv/bin/python"
@@ -126,7 +133,6 @@ if [[ "$SKIP_START" -eq 0 ]]; then
       start_studio
     fi
   fi
-  sleep 2
 fi
 
 # --- checks --------------------------------------------------------------------------
@@ -140,7 +146,13 @@ echo "--- listening ports ---"
 ss -ltnp 2>/dev/null | grep -E ":($API_PORT|$STUDIO_PORT)\\b" | sed 's/^/INFO  /' || info "no listener found on $API_PORT/$STUDIO_PORT"
 
 echo "--- API health (http://127.0.0.1:$API_PORT/v1/health) ---"
-api_health="$(curl -fsS "http://127.0.0.1:$API_PORT/v1/health" 2>/dev/null || true)"
+# The model loads during startup (~6-30s); poll instead of failing instantly.
+api_health=""
+for _ in $(seq 1 30); do
+  api_health="$(curl -fsS "http://127.0.0.1:$API_PORT/v1/health" 2>/dev/null || true)"
+  [[ -n "$api_health" ]] && break
+  sleep 1
+done
 if [[ -n "$api_health" ]]; then
   echo "$api_health"
   ok "API health responds"
@@ -157,7 +169,12 @@ else
   studio_url="http://${SERVER_IP:-127.0.0.1}:$STUDIO_PORT/"
   curl_args=()
 fi
-page_html="$(curl "${curl_args[@]}" -fsS "$studio_url" 2>/dev/null || true)"
+page_html=""
+for _ in $(seq 1 30); do
+  page_html="$(curl "${curl_args[@]}" -fsS "$studio_url" 2>/dev/null || true)"
+  grep -q 'lang="fa"' <<<"$page_html" && break
+  sleep 1
+done
 if grep -q 'lang="fa"' <<<"$page_html"; then
   ok "studio page served at $studio_url"
 else
@@ -170,8 +187,12 @@ grep -E '^(WHISPER_DEVICE|WHISPER_MODEL|WHISPER_CPU_COMPUTE|WHISPER_CPU_THREADS|
   "$SERVER_DIR/.env" 2>/dev/null | sed 's/^/INFO  /' || info "no .env found (defaults apply)"
 
 echo "--- API keys present (prefixes only) ---"
-(cd "$SERVER_DIR" && run_service "$VENV_PY" manage.py list-keys 2>/dev/null | sed 's/^/INFO  /') \
-  || info "could not list keys"
+keys_out="$(cd "$SERVER_DIR" && run_service "$VENV_PY" manage.py list-keys 2>&1)" || keys_out=""
+if [[ -n "$keys_out" ]]; then
+  echo "$keys_out" | sed 's/^/INFO  /'
+else
+  info "could not list keys"
+fi
 
 echo "--- endpoints for clients ---"
 echo "INFO  Desktop/Windows form (production API): http://${SERVER_IP}:$API_PORT/"
