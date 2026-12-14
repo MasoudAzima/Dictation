@@ -157,10 +157,40 @@ chown -R "$SERVICE_USER:$SERVICE_USER" "$SERVER_DIR" "$MODEL_CACHE" "$SERVICE_HO
 
 run_as_service() { runuser -u "$SERVICE_USER" -- env HOME="$SERVICE_HOME" "$@"; }
 
+# --- Python interpreter -------------------------------------------------------------
+# Pinned requirements need Python >= 3.11 (Ubuntu 22.04 ships 3.10). Prefer a
+# system 3.12/3.11; otherwise install CPython 3.12 with uv for the service user
+# (its home stays traversable by the service, unlike /root).
+log "Selecting Python >= 3.11 interpreter"
+PYTHON_BIN=""
+for cand in python3.12 python3.11 python3; do
+  if command -v "$cand" >/dev/null 2>&1 && "$cand" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)'; then
+    PYTHON_BIN="$(command -v "$cand")"
+    break
+  fi
+done
+if [[ -z "$PYTHON_BIN" ]]; then
+  log "System Python is older than 3.11; installing CPython 3.12 via uv"
+  run_as_service python3 -m pip install --user uv
+  UV_BIN="$SERVICE_HOME/.local/bin/uv"
+  run_as_service "$UV_BIN" python install 3.12
+  PYTHON_BIN="$(run_as_service "$UV_BIN" python find 3.12)"
+fi
+[[ -n "$PYTHON_BIN" && -x "$PYTHON_BIN" ]] || { echo "ERROR: no Python >= 3.11 interpreter available" >&2; exit 1; }
+echo "using $($PYTHON_BIN --version 2>&1) at $PYTHON_BIN"
+
 # --- Python environment ---------------------------------------------------------
 log "Creating venv and installing requirements (CPU-only by default)"
+if [[ -x "$VENV/bin/python" ]]; then
+  venv_ver="$("$VENV/bin/python" -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")' 2>/dev/null || echo "0.0")"
+  want_ver="$("$PYTHON_BIN" -c 'import sys; print(f"{sys.version_info[0]}.{sys.version_info[1]}")')"
+  if [[ "$venv_ver" != "$want_ver" ]]; then
+    log "Existing venv uses Python $venv_ver, need $want_ver; recreating venv"
+    rm -rf "$VENV"
+  fi
+fi
 if [[ ! -x "$VENV/bin/python" ]]; then
-  run_as_service python3 -m venv "$VENV"
+  run_as_service "$PYTHON_BIN" -m venv "$VENV"
 fi
 run_as_service "$VENV/bin/python" -m pip install --upgrade pip
 run_as_service "$VENV/bin/python" -m pip install -r "$SERVER_DIR/requirements.txt"
