@@ -160,6 +160,26 @@ sudo bash deploy_ubuntu.sh --repo-url https://github.com/MasoudAzima/Dictation.g
 
 نکته‌ها: دانلود apt/pip/مدل یک‌بار اینترنت می‌خواهد؛ بعد از آن سرویس آفلاین می‌ماند (یا کش مدل را از قبل کپی و `--skip-model-download` بزنید). فلگ‌های مهم: `--host/--port`، ‏`--model-cache`، ‏`--firewall` (ufw برای SSH و پورت API)، ‏`--skip-start`. سرویس روی HTTP بالا می‌آید؛ مثل قبل TLS را با reverse proxy جلو آن بگذارید. بنچمارک فاز ۲ روی همین سرور بعد از توقف سرویس: `server/.venv/bin/python tools/benchmark.py --matrix focused --out benchmark-results/xeon-phase2.json`.
 
+### تحویل دمو به برنامه‌نویس HIS (فرم ویندوزی + فرانت وب)
+دو artefact تحویل:
+- **فرم ویندوزی:** `dist/TahlilgaranVoice-win-x64.zip` — از حالت فشرده خارج کنید و `TahlilgaranVoice.exe` را اجرا کنید؛ در تنظیمات برنامه آدرس سرور (`http://<SERVER_IP>:8000/`) و کلید API همان کاربر را وارد کنید. ضبط با پایان ضبط خودکار تبدیل می‌شود.
+- **API مرجع برای ادغام در HIS:** `docs/openapi.yaml` + `integration/INTEGRATION-GUIDE.md` (نمونهٔ C# تایپ‌شده در `integration/samples/`).
+
+فرانت وب (`web/studio`) برای دمو روی LAN به‌صورت تک‌پروسسی اجرا می‌شود (هم API هم صفحه؛ مدل دوبار بالا نمی‌آید). سرویس `his-stt` را موقت متوقف کنید:
+```bash
+sudo systemctl stop his-stt
+sudo systemd-run --unit=his-stt-studio \
+  --property=User=hisstt \
+  --property=WorkingDirectory=/opt/Dictation \
+  --setenv=HOME=/var/lib/hisstt \
+  --setenv=DB_PATH=/opt/Dictation/server/stt.db \
+  /opt/Dictation/server/.venv/bin/python tools/serve_test.py \
+  --host 0.0.0.0 --port 8765 --allowed-hosts <SERVER_IP>
+```
+بعد برنامه‌نویس HIS در مرورگر `http://<SERVER_IP>:8765/` را باز می‌کند و در تنظیمات استودیو (دکمهٔ چرخ‌دنده) کلید API را وارد می‌کند (کلید خودکار فقط روی loopback صادر می‌شود؛ روی LAN باید کلید واقعی وارد شود — با `manage.py create-key` در دیتابیس تولید ساخته می‌شود). ضبط میکروفون مرورگر روی HTTP غیر-localhost معمولاً توسط مرورگر مسدود است؛ برای دمو از فایل/نمونهٔ آماده استفاده کنید یا مسیر استودیو را با تونل SSH ببینید؛ ضبط زندهٔ اصلی در **فرم ویندوزی** است.
+برگشت به تولید: `sudo systemctl stop his-stt-studio && sudo systemctl start his-stt`
+هر دو پروسس را هم‌زمان اجرا نکنید (دو مدل `large-v3` هم‌زمان بارگذاری می‌شود).
+
 ## شبکه
 - فایروال: فقط IP/VLAN کلاینت‌های HIS به پورت سرویس.
 - TLS با reverse proxy داخلی (nginx/IIS) توصیه می‌شود؛ چون صدا و متن بیمار روی شبکه عبور می‌کند.

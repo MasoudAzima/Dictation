@@ -11,13 +11,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "server"))
 
 
-def create_app():
+def create_app(allowed_hosts=None):
     from fastapi import FastAPI, Request
     from fastapi.responses import FileResponse, JSONResponse
     from fastapi.staticfiles import StaticFiles
     from starlette.middleware.trustedhost import TrustedHostMiddleware
     from app import config, db, main as api
 
+    # Loopback hosts are always allowed (local studio + tests). Extra hosts
+    # are added only when the caller opts in (--host/--allowed-hosts) for LAN demos.
+    hosts = list(allowed_hosts or [])
+    for host in ("127.0.0.1", "localhost", "testserver"):
+        if host not in hosts:
+            hosts.append(host)
     issued_keys = []
 
     @asynccontextmanager
@@ -30,7 +36,7 @@ def create_app():
                     db.revoke_key(key_id)
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
     @app.middleware("http")
     async def privacy_headers(request: Request, call_next):
@@ -91,6 +97,10 @@ def create_app():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--host", default="127.0.0.1",
+                        help="bind address; use 0.0.0.0 for LAN demos (auto key stays loopback-only)")
+    parser.add_argument("--allowed-hosts", default="",
+                        help="extra Host values to trust, comma-separated (e.g. the server LAN IP)")
     args = parser.parse_args()
     os.environ.setdefault("DB_PATH", str(ROOT / "server/web-test.db"))
     os.environ.setdefault("TERMS_FILE", str(ROOT / "server/terms.txt"))
@@ -102,7 +112,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix="his-stt-web-", dir=temp_root) as request_temp:
         tempfile.tempdir = request_temp
         import uvicorn
-        uvicorn.run(create_app(), host="127.0.0.1", port=args.port, workers=1, access_log=False)
+        allowed = [h.strip() for h in args.allowed_hosts.split(",") if h.strip()]
+        if args.host not in ("0.0.0.0", "::") and args.host not in allowed:
+            allowed.append(args.host)
+        uvicorn.run(create_app(allowed_hosts=allowed or None), host=args.host,
+                    port=args.port, workers=1, access_log=False)
 
 
 if __name__ == "__main__":

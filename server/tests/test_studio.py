@@ -54,3 +54,14 @@ def test_studio_key_authenticates_and_is_revoked_on_shutdown(monkeypatch):
 
 def test_studio_rejects_untrusted_hosts(studio):
     assert studio.get("/", headers={"Host": "outside.invalid"}).status_code == 400
+
+
+def test_studio_allows_explicitly_trusted_lan_host(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "tools"))
+    from serve_test import create_app
+    with TestClient(create_app(allowed_hosts=["192.0.2.10"])) as client:
+        assert client.get("/", headers={"Host": "192.0.2.10"}).status_code == 200
+        assert client.get("/", headers={"Host": "198.51.100.9"}).status_code == 400
+        # Note: auto key issuance still requires a loopback client (checked
+        # via request.client.host in the route; TestClient always reports
+        # "testclient", so it cannot exercise the LAN rejection here).
