@@ -101,7 +101,13 @@ def main():
                         help="bind address; use 0.0.0.0 for LAN demos (auto key stays loopback-only)")
     parser.add_argument("--allowed-hosts", default="",
                         help="extra Host values to trust, comma-separated (e.g. the server LAN IP)")
+    parser.add_argument("--certfile", default="",
+                        help="TLS certificate file (with --keyfile; needed for browser mic on LAN)")
+    parser.add_argument("--keyfile", default="",
+                        help="TLS private key file (with --certfile)")
     args = parser.parse_args()
+    if bool(args.certfile) != bool(args.keyfile):
+        parser.error("--certfile and --keyfile must be supplied together")
     os.environ.setdefault("DB_PATH", str(ROOT / "server/web-test.db"))
     os.environ.setdefault("TERMS_FILE", str(ROOT / "server/terms.txt"))
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -116,7 +122,8 @@ def main():
         if args.host not in ("0.0.0.0", "::") and args.host not in allowed:
             allowed.append(args.host)
         uvicorn.run(create_app(allowed_hosts=allowed or None), host=args.host,
-                    port=args.port, workers=1, access_log=False)
+                    port=args.port, workers=1, access_log=False,
+                    ssl_certfile=args.certfile or None, ssl_keyfile=args.keyfile or None)
 
 
 if __name__ == "__main__":
