@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>تحلیل گران فارس — استودیوی گفتار</value></data>
+  <data name="Brand" xml:space="preserve"><value>تحلیل گران فارس</value></data>
+  <data name="Subtitle" xml:space="preserve"><value>تبدیل گفتار، روی سرور شما</value></data>
+  <data name="MainTitle" xml:space="preserve"><value>شما بگویید، ما می‌نویسیم.</value></data>
+  <data name="MainHint" xml:space="preserve"><value>صحبت کنید؛ با پایان ضبط، متن به‌صورت خودکار آماده می‌شود.</value></data>
+  <data name="Microphone" xml:space="preserve"><value>میکروفن</value></data>
+  <data name="Refresh" xml:space="preserve"><value>به‌روزرسانی</value></data>
+  <data name="StartRecording" xml:space="preserve"><value>شروع ضبط</value></data>
+  <data name="StopRecording" xml:space="preserve"><value>پایان ضبط و تبدیل</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>انتخاب فایل صوتی و تبدیل</value></data>
+  <data name="FileFilter" xml:space="preserve"><value>فایل صوتی|*.wav;*.mp3;*.m4a;*.mp4;*.ogg;*.webm;*.flac</value></data>
+  <data name="Language" xml:space="preserve"><value>زبان صدا</value></data>
+  <data name="Persian" xml:space="preserve"><value>فارسی</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="Corrections" xml:space="preserve"><value>اصلاح اصطلاحات پزشکی</value></data>
+  <data name="LimitHint" xml:space="preserve"><value>هر ضبط حداکثر ۱۲۰ ثانیه · فایل حداکثر ۲۵ مگابایت</value></data>
+  <data name="OutputTitle" xml:space="preserve"><value>متن گفتار</value></data>
+  <data name="Copy" xml:space="preserve"><value>کپی متن</value></data>
+  <data name="Clear" xml:space="preserve"><value>پاک‌کردن</value></data>
+  <data name="ShowRaw" xml:space="preserve"><value>نمایش متن اولیه</value></data>
+  <data name="ReviewHint" xml:space="preserve"><value>پیش از استفاده، متن و به‌ویژه اعداد و دوز دارو را بازبینی کنید.</value></data>
+  <data name="Privacy" xml:space="preserve"><value>صدا و متن در این برنامه روی دیسک ذخیره نمی‌شوند. فقط به API تنظیم‌شده ارسال می‌شوند.</value></data>
+  <data name="ConnectionTitle" xml:space="preserve"><value>تنظیمات API و اتصال</value></data>
+  <data name="ConnectionHint" xml:space="preserve"><value>آدرس سرور داخل شبکه را وارد کنید. روی کامپیوتر دیگر، localhost آدرس همان کامپیوتر است.</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>آدرس پایهٔ API</value></data>
+  <data name="AddressHint" xml:space="preserve"><value>مثال: https://stt-server:8443/ · بدون /v1/transcribe</value></data>
+  <data name="ApiKey" xml:space="preserve"><value>کلید دسترسی API</value></data>
+  <data name="KeyHint" xml:space="preserve"><value>کلید را از مدیر سرور بگیرید؛ آن را همراه برنامه برای دیگران نفرستید.</value></data>
+  <data name="RememberKey" xml:space="preserve"><value>ذخیرهٔ امن کلید برای همین حساب ویندوز</value></data>
+  <data name="AllowHttp" xml:space="preserve"><value>اجازهٔ HTTP بدون رمزنگاری در شبکهٔ آزمایشی</value></data>
+  <data name="Timeout" xml:space="preserve"><value>مهلت پاسخ (ثانیه)</value></data>
+  <data name="Save" xml:space="preserve"><value>ذخیرهٔ تنظیمات</value></data>
+  <data name="TestConnection" xml:space="preserve"><value>بررسی اتصال و کلید</value></data>
+  <data name="NotChecked" xml:space="preserve"><value>اتصال بررسی نشده است.</value></data>
+  <data name="CheckingConnection" xml:space="preserve"><value>در حال بررسی سرور و کلید…</value></data>
+  <data name="Connected" xml:space="preserve"><value>سرور آماده است و کلید معتبر است.</value></data>
+  <data name="SettingsSaved" xml:space="preserve"><value>تنظیمات ذخیره شد.</value></data>
+  <data name="SettingsLoaded" xml:space="preserve"><value>تنظیمات بارگذاری شد؛ اتصال را بررسی کنید.</value></data>
+  <data name="SettingsLoadFailed" xml:space="preserve"><value>تنظیمات این حساب خوانده نشد. آدرس و کلید را دوباره وارد و ذخیره کنید.</value></data>
+  <data name="SettingsSaveFailed" xml:space="preserve"><value>تنظیمات ذخیره نشد. دسترسی نوشتن در پوشهٔ حساب ویندوز را بررسی کنید.</value></data>
+  <data name="Ready" xml:space="preserve"><value>آمادهٔ ضبط</value></data>
+  <data name="Recording" xml:space="preserve"><value>در حال شنیدن صدای شما…</value></data>
+  <data name="Processing" xml:space="preserve"><value>در حال تبدیل گفتار به متن…</value></data>
+  <data name="Completed" xml:space="preserve"><value>تبدیل انجام شد.</value></data>
+  <data name="NoSpeech" xml:space="preserve"><value>گفتاری تشخیص داده نشد؛ ورودی میکروفن و وضوح صدا را بررسی کنید.</value></data>
+  <data name="NoSignal" xml:space="preserve"><value>صدایی از میکروفن دریافت نشد. ورودی انتخاب‌شده و کلید بی‌صدا را بررسی کنید.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>لغو پردازش</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>عملیات لغو شد.</value></data>
+  <data name="Retry" xml:space="preserve"><value>ارسال دوبارهٔ صدا</value></data>
+  <data name="Copied" xml:space="preserve"><value>متن کپی شد.</value></data>
+  <data name="CopyFailed" xml:space="preserve"><value>متن کپی نشد؛ متن را انتخاب و Ctrl+C را بزنید.</value></data>
+  <data name="InvalidAddress" xml:space="preserve"><value>آدرس معتبر HTTP یا HTTPS وارد کنید؛ نام کاربری، پارامتر و # در آدرس مجاز نیست.</value></data>
+  <data name="HttpConsentRequired" xml:space="preserve"><value>برای اتصال شبکه از HTTPS استفاده کنید، یا گزینهٔ HTTP شبکهٔ آزمایشی را فعال کنید.</value></data>
+  <data name="InvalidKey" xml:space="preserve"><value>کلید معتبر API را بدون فاصله وارد کنید.</value></data>
+  <data name="InvalidTimeout" xml:space="preserve"><value>مهلت پاسخ باید بین ۱۰ تا ۶۰۰ ثانیه باشد.</value></data>
+  <data name="InvalidLanguage" xml:space="preserve"><value>زبان فارسی یا انگلیسی را انتخاب کنید.</value></data>
+  <data name="EmptyAudio" xml:space="preserve"><value>فایل صوتی خالی است؛ دوباره ضبط یا فایل دیگری انتخاب کنید.</value></data>
+  <data name="NoMicrophone" xml:space="preserve"><value>میکروفنی پیدا نشد. دستگاه را وصل کنید و فهرست را به‌روز کنید.</value></data>
+  <data name="MicrophoneError" xml:space="preserve"><value>میکروفن آماده نشد. مجوز میکروفن ویندوز، ورودی انتخاب‌شده و برنامه‌های ضبط دیگر را بررسی کنید.</value></data>
+  <data name="NetworkError" xml:space="preserve"><value>اتصال برقرار نشد. آدرس، روشن‌بودن سرور، شبکه، فایروال و گواهی HTTPS را بررسی کنید.</value></data>
+  <data name="TimeoutError" xml:space="preserve"><value>مهلت پاسخ تمام شد. اتصال سرور را بررسی یا مهلت پاسخ را بیشتر کنید.</value></data>
+  <data name="ServiceUnavailable" xml:space="preserve"><value>سرور هنوز آمادهٔ دریافت صدا نیست.</value></data>
+  <data name="UnexpectedResponse" xml:space="preserve"><value>پاسخ سرور با API گفتار سازگار نیست؛ آدرس پایه را بررسی کنید.</value></data>
+  <data name="Unauthorized" xml:space="preserve"><value>کلید دسترسی معتبر نیست یا ابطال شده است. کلید تنظیمات را بررسی کنید.</value></data>
+  <data name="PayloadTooLarge" xml:space="preserve"><value>حجم فایل باید حداکثر ۲۵ مگابایت باشد.</value></data>
+  <data name="AudioTooLong" xml:space="preserve"><value>مدت صدا باید حداکثر ۱۲۰ ثانیه باشد؛ فایل کوتاه‌تری انتخاب کنید.</value></data>
+  <data name="UnsupportedAudio" xml:space="preserve"><value>فایل صوتی خوانده نشد. WAV، MP3، M4A، OGG، WEBM یا FLAC سالم انتخاب کنید.</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>تعداد درخواست‌ها زیاد است؛ کمی صبر کنید و دوباره بفرستید.</value></data>
+  <data name="ServerBusy" xml:space="preserve"><value>سرور مشغول است؛ کمی صبر کنید و دوباره بفرستید.</value></data>
+  <data name="InternalError" xml:space="preserve"><value>تبدیل روی سرور انجام نشد. دوباره تلاش کنید یا شناسهٔ درخواست را به مدیر سرور بدهید.</value></data>
+  <data name="FileReadError" xml:space="preserve"><value>فایل باز نشد. دسترسی و وجود فایل را بررسی کنید.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>عملیات انجام نشد. دوباره تلاش کنید.</value></data>
+  <data name="RequestId" xml:space="preserve"><value>شناسهٔ درخواست</value></data>
+  <data name="RecordingLimit" xml:space="preserve"><value>ضبط به سقف ۱۲۰ ثانیه رسید؛ تبدیل شروع شد.</value></data>
+  <data name="ConnectionBadge" xml:space="preserve"><value>کلاینت شبکهٔ داخلی</value></data>
+  <data name="SignalHint" xml:space="preserve"><value>سطح صدای ورودی</value></data>
+  <data name="EmptyOutput" xml:space="preserve"><value>متن گفتار اینجا ظاهر می‌شود.</value></data>
+  <data name="DesktopSubtitle" xml:space="preserve"><value>استودیوی گفتار ویندوز</value></data>
+  <data name="EditorTitle" xml:space="preserve"><value>ویرایشگر گفتار</value></data>
+  <data name="ShortcutHint" xml:space="preserve"><value>شروع و پایان ضبط: F9</value></data>
+  <data name="ConnectionShort" xml:space="preserve"><value>اتصال به سرور</value></data>
+  <data name="DocumentHint" xml:space="preserve"><value>متن قابل ویرایش است و با بستن برنامه ذخیره نمی‌شود.</value></data>
+  <data name="CopyKey" xml:space="preserve"><value>کپی کلید برای سیستم دیگر</value></data>
+  <data name="KeyCopied" xml:space="preserve"><value>کلید کپی شد؛ در تنظیمات سیستم مقصد وارد کنید.</value></data>
+</root>

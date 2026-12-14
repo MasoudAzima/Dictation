@@ -1,0 +1,3 @@
+fleurs_fa_*.wav come from the FLEURS fa_ir corpus (Google), distributed via
+https://huggingface.co/datasets/MohammadGholizadeh/fleurs-farsi
+License: CC-BY-4.0. Used here only as a local smoke-test / WER sample; no patient data.

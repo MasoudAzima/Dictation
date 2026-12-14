@@ -1,0 +1,16 @@
+Tahlilgaran Voice Windows client
+
+The self-contained build includes Microsoft .NET / Windows Desktop Runtime (MIT).
+https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+https://github.com/dotnet/wpf/blob/main/LICENSE.TXT
+
+CommunityToolkit.Mvvm 8.3.2 (MIT)
+https://github.com/CommunityToolkit/dotnet/blob/main/License.md
+
+Microsoft.Extensions.* 10.0.15 (MIT)
+https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+
+NAudio.WinMM and NAudio.Core 2.2.1 (Microsoft Public License)
+https://github.com/naudio/NAudio/blob/master/license.txt
+
+Calibri, Segoe UI and Tahoma are not redistributed. The application uses fonts installed with Windows.

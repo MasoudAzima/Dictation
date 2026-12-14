@@ -1,0 +1,100 @@
+openapi: 3.0.3
+info:
+  title: HIS Speech-to-Text API
+  version: 1.0.0
+  description: |
+    On-prem Persian and English speech-to-text service (Whisper).
+    Audio is processed in memory/temp files and deleted; transcripts are never stored or logged.
+    Responses include X-Request-Id and Cache-Control: no-store.
+servers:
+  - url: http://his-stt.local:8000
+security:
+  - bearerAuth: []
+paths:
+  /v1/health:
+    get:
+      summary: Service health
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Health" }
+  /v1/transcribe:
+    post:
+      summary: Transcribe one audio clip
+      description: |
+        Send a single clip (recommended WAV, 16 kHz, mono, 16-bit; up to MAX_AUDIO_SEC seconds, default 120).
+        For longer dictation, split on silence and send parts sequentially.
+        Voice activity detection is enabled. If no transcription is produced, HTTP 200 contains empty text and raw_text strings.
+        Previous-window text is not reused as a prompt, to reduce repetition loops.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+                language: { type: string, example: fa, description: "ISO language code; default fa (Persian); en for English" }
+                apply_corrections: { type: boolean, default: true, description: "Apply server-side medical term dictionary" }
+      responses:
+        "200":
+          description: Transcription result
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TranscribeResult" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+        "413": { $ref: "#/components/responses/Error" }
+        "415": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+        "429":
+          description: Rate limited (see Retry-After header)
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "500": { $ref: "#/components/responses/Error" }
+        "503":
+          description: Server busy (see Retry-After header)
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  schemas:
+    Health:
+      type: object
+      properties:
+        status: { type: string, example: ok }
+        version: { type: string, example: 1.0.0 }
+        model: { type: string, example: large-v3 }
+        device: { type: string, example: cuda, description: "Configured device (cpu, cuda or auto); kept for compatibility" }
+        device_configured: { type: string, example: auto }
+        device_active: { type: string, nullable: true, example: cpu, description: "Device the loaded model actually runs on; null until a model is loaded" }
+        device_reason: { type: string, example: "AUTO fell back to CPU: CUDA reports no devices" }
+        compute_type: { type: string, nullable: true, example: int8 }
+        engine: { type: string, example: faster-whisper }
+        model_loaded: { type: boolean, example: true }
+        queue: { type: integer, description: Requests currently waiting for inference; excludes active requests }
+    TranscribeResult:
+      type: object
+      properties:
+        text: { type: string, description: "Final text (after corrections if enabled)" }
+        raw_text: { type: string, description: "Text exactly as the model produced it" }
+        language: { type: string, example: fa }
+        duration_sec: { type: number, example: 12.4 }
+        latency_ms: { type: integer, example: 1830 }
+        request_id: { type: string, example: 9f2c1a7b3d4e }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string, enum: [invalid_request, unauthorized, payload_too_large, unsupported_audio, audio_too_long, rate_limited, server_busy, internal_error] }
+            message: { type: string }
+            request_id: { type: string }

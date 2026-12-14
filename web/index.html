@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e42">
+  <meta name="description" content="استودیوی محلی تحلیل گران فارس برای آزمایش تبدیل گفتار فارسی و انگلیسی به متن">
+  <title>تحلیل گران فارس — استودیوی گفتار</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/studio.css">
+  <script type="module" src="/assets/studio.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12M12 2v20m5-16v12m4-8v4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v6m4-6v6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M8 13h8m-8 4h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5Z"/></symbol>
+  </svg>
+
+  <aside class="rail" aria-label="ناوبری استودیو">
+    <a class="brand-mark" href="/" aria-label="تحلیل گران فارس، صفحهٔ اصلی"><img src="/assets/mark.svg" width="42" height="42" alt=""></a>
+    <div class="rail-divider"></div>
+    <a class="rail-link active" href="#studio" aria-label="استودیوی گفتار" aria-current="page"><svg><use href="#i-wave"/></svg><span>استودیو</span></a>
+    <button class="rail-link" id="help-open" aria-label="راهنمای استفاده"><svg><use href="#i-info"/></svg><span>راهنما</span></button>
+    <div class="rail-bottom"><span class="rail-version" dir="ltr">v1.0</span><span class="avatar">ت</span></div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/">تحلیل گران فارس<span>استودیوی گفتار</span></a>
+      <div class="topbar-actions">
+        <span class="local-badge"><svg><use href="#i-lock"/></svg>فضای محلی</span>
+        <button class="icon-button" id="connection-open" aria-label="تنظیمات اتصال"><svg><use href="#i-settings"/></svg></button>
+      </div>
+    </header>
+
+    <main id="studio" class="workspace">
+      <section class="intro" aria-labelledby="page-title">
+        <div><div class="eyebrow"><span></span>به زبان خودتان، با صدای خودتان</div><h1 id="page-title">شما بگویید، <span>ما می‌نویسیم.</span></h1><p>یک فضای ساده برای تبدیل گفتار فارسی و انگلیسی به متن، روی همین سرور.</p></div>
+        <div class="service-status" id="service-status" role="status"><span class="status-dot"></span><div><strong id="service-label">در حال اتصال</strong><small id="service-detail">بررسی سرویس گفتار…</small></div><button class="icon-button small" id="health-check" aria-label="بررسی دوبارهٔ اتصال"><svg><use href="#i-wave"/></svg></button></div>
+      </section>
+
+      <div class="studio-grid">
+        <section class="panel input-panel" aria-labelledby="input-heading">
+          <header class="panel-heading"><div class="heading-label"><span class="heading-icon"><svg><use href="#i-mic"/></svg></span><h2 id="input-heading">صدای شما</h2></div><span class="subtle-label">ورودی صوتی</span></header>
+          <div class="source-tabs" role="tablist" aria-label="روش ورود صدا"><button class="source-tab active" id="tab-record" role="tab" aria-selected="true" aria-controls="record-panel"><svg><use href="#i-mic"/></svg>ضبط با میکروفون</button><button class="source-tab" id="tab-upload" role="tab" aria-selected="false" aria-controls="upload-panel" tabindex="-1"><svg><use href="#i-upload"/></svg>بارگذاری فایل</button></div>
+
+          <div class="record-panel" id="record-panel" role="tabpanel" aria-labelledby="tab-record">
+            <div class="microphone-picker"><label for="microphone-device">میکروفن</label><select id="microphone-device" aria-describedby="microphone-status"><option value="">پیش‌فرض سیستم</option></select><button class="icon-button small" id="microphone-refresh" aria-label="به‌روزرسانی فهرست میکروفن‌ها"><svg><use href="#i-wave"/></svg></button></div>
+            <div class="recorder-stage" id="recorder-stage"><span class="stage-label" id="stage-label">آمادهٔ شنیدن</span><div class="wave-wrap"><canvas id="waveform" aria-label="نمایش موج صدا"></canvas><span class="wave-axis"></span></div><div class="time-display" dir="ltr"><span id="timer">00:00</span><span class="time-limit">/ 02:00</span></div><p id="record-hint">پس از پایان ضبط، گفتارتان خودکار به متن تبدیل می‌شود.</p></div>
+            <div class="microphone-signal"><meter id="microphone-level" min="0" max="0.1" value="0" aria-label="سطح صدای میکروفن"></meter><span id="microphone-status" role="status">سطح صدا هنگام ضبط نمایش داده می‌شود.</span></div>
+            <button class="record-button" id="record-button"><span class="record-symbol"><svg><use href="#i-mic"/></svg></span><span id="record-label">شروع ضبط</span><span class="shortcut" dir="ltr">MIC</span></button>
+          </div>
+
+          <div class="upload-panel" id="upload-panel" role="tabpanel" aria-labelledby="tab-upload" hidden>
+            <label class="dropzone" id="dropzone" for="audio-file"><span class="upload-glyph"><svg><use href="#i-upload"/></svg></span><strong>فایل صوتی را اینجا رها کنید</strong><span>یا برای انتخاب فایل کلیک کنید</span><small>WAV، MP3، M4A، OGG، WEBM · حداکثر ۲۵ مگابایت</small><input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm,.flac" aria-label="انتخاب فایل صوتی"></label>
+          </div>
+
+          <div class="selected-audio" id="selected-audio" hidden><div class="audio-file-row"><span class="file-icon"><svg><use href="#i-wave"/></svg></span><div><strong id="file-name" dir="auto"></strong><small id="file-detail"></small></div><button class="icon-button small" id="remove-audio" aria-label="حذف صدای انتخاب‌شده"><svg><use href="#i-close"/></svg></button></div><audio id="audio-preview" controls preload="metadata" aria-label="پخش صدای انتخاب‌شده"></audio></div>
+
+          <div class="input-options"><label class="correction-label" for="apply-corrections"><span class="switch"><input id="apply-corrections" type="checkbox" checked><span class="switch-track"></span></span><span>اصلاح اصطلاحات پزشکی</span></label><label class="language-picker" for="audio-language"><span>زبان صدا</span><select id="audio-language" aria-label="زبان صدا"><option value="fa">فارسی</option><option value="en">English</option></select></label></div>
+          <button class="convert-button" id="convert-button" disabled hidden><svg><use href="#i-spark"/></svg><span id="convert-label">تبدیل به متن</span><svg class="action-arrow"><use href="#i-arrow"/></svg></button>
+          <div class="sample-row"><span>فقط می‌خواهید امتحان کنید؟</span><button class="text-button" id="sample-button">نمونهٔ فارسی آماده<svg><use href="#i-arrow"/></svg></button></div>
+          <div class="error-message" id="error-message" role="alert" hidden></div>
+        </section>
+
+        <section class="panel output-panel" aria-labelledby="output-heading">
+          <header class="panel-heading"><div class="heading-label"><span class="heading-icon mint"><svg><use href="#i-file"/></svg></span><h2 id="output-heading">متن گفتار</h2></div><div class="output-actions"><span class="result-badge" id="result-badge" hidden>تبدیل شد<svg><use href="#i-check"/></svg></span><button class="icon-button small" id="copy-button" aria-label="کپی متن" disabled><svg><use href="#i-copy"/></svg></button><button class="icon-button small" id="clear-button" aria-label="پاک‌کردن نتیجه" disabled><svg><use href="#i-trash"/></svg></button></div></header>
+          <div class="result-content" id="result-content">
+            <div class="empty-state" id="empty-state"><div class="paper-illustration" aria-hidden="true"><span class="paper-corner"></span><div class="paper-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="paper-line long"></span><span class="paper-line"></span><span class="paper-line short"></span><span class="paper-check"><svg><use href="#i-check"/></svg></span></div><h3>اینجا، جای کلمات شماست.</h3><p>صدایی ضبط یا یک فایل انتخاب کنید.<br>متن گفتار، چند لحظه بعد اینجا ظاهر می‌شود.</p><span class="empty-caption">از شنیدن تا نوشتن، یک قدم</span></div>
+            <div class="processing-state" id="processing-state" role="status" hidden><span class="processing-orb"><svg><use href="#i-wave"/></svg></span><h3>داریم گوش می‌دهیم…</h3><p>گفتار شما در حال تبدیل به متن است.</p><span class="processing-time" id="processing-time">۰ ثانیه</span><div class="indeterminate"><span></span></div></div>
+            <div class="transcript-state" id="transcript-state" hidden><div class="result-tabs" role="tablist" aria-label="نوع متن"><button id="text-final" class="result-tab active" role="tab" aria-selected="true" aria-controls="transcript">متن نهایی</button><button id="text-raw" class="result-tab" role="tab" aria-selected="false" aria-controls="transcript" tabindex="-1">متن اولیه</button></div><div class="transcript" id="transcript" role="tabpanel" aria-labelledby="text-final" dir="auto" tabindex="0"></div><div class="result-note"><svg><use href="#i-info"/></svg>پیش از استفاده، متن را بازبینی کنید.</div></div>
+          </div>
+          <footer class="result-footer"><div><span class="metric-label">مدت صدا</span><strong id="metric-duration">—</strong></div><div><span class="metric-label">زمان پردازش</span><strong id="metric-latency">—</strong></div><div><span class="metric-label">تعداد واژه</span><strong id="metric-words">—</strong></div><span class="result-language">زبان خروجی <strong id="result-language">—</strong></span></footer>
+        </section>
+      </div>
+
+      <section class="privacy-strip" aria-label="حریم خصوصی"><span class="privacy-icon"><svg><use href="#i-lock"/></svg></span><div><strong>صدای شما، در همین فضا.</strong><p>پردازش روی سرور محلی انجام می‌شود. فایل صوتی پس از درخواست حذف می‌شود؛ متن در سرور ذخیره نمی‌شود.</p></div><span class="privacy-tag"><span></span>بدون سرویس ابری</span></section>
+      <footer class="workspace-footer"><span>تحلیل گران فارس <span class="footer-dot">·</span> آزمایشگاه تبدیل گفتار به متن</span><span id="model-footer" dir="ltr">Whisper large-v3 <span class="footer-dot">/</span> Local inference</span></footer>
+    </main>
+  </div>
+
+  <dialog id="connection-dialog" aria-labelledby="connection-title"><div class="dialog-header"><div><span class="eyebrow">اتصال محلی</span><h2 id="connection-title">تنظیمات اتصال</h2></div><button class="icon-button" id="connection-close" aria-label="بستن تنظیمات"><svg><use href="#i-close"/></svg></button></div><p>اتصال آزمایشی به‌صورت خودکار برقرار می‌شود. برای آزمایش کلید دیگر، آن را اینجا وارد کنید.</p><label class="field-label" for="api-key">کلید دسترسی</label><input id="api-key" class="key-input" type="password" dir="ltr" placeholder="sk_stt_…" autocomplete="off" spellcheck="false"><small class="key-note">کلید فقط تا زمان بازبودن این صفحه در حافظه می‌ماند.</small><div class="dialog-actions"><button class="secondary-button" id="connection-reset">اتصال خودکار</button><button class="primary-button" id="connection-save">استفاده از این کلید</button></div><p class="connection-info" id="connection-info" role="status"></p></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><div><span class="eyebrow">راهنمای کوتاه</span><h2 id="help-title">از صدا تا متن</h2></div><button class="icon-button" id="help-close" aria-label="بستن راهنما"><svg><use href="#i-close"/></svg></button></div><ol class="help-list"><li><strong>صدا را آماده کنید.</strong><p>با میکروفون ضبط کنید، فایل بفرستید یا نمونهٔ آماده را انتخاب کنید. هر قطعه حداکثر ۱۲۰ ثانیه باشد.</p></li><li><strong>ضبط را تمام کنید.</strong><p>با «پایان ضبط»، تبدیل خودکار شروع می‌شود. برای فایل بارگذاری‌شده یا نمونه، «تبدیل به متن» را بزنید. اصلاح اصطلاحات را پیش از ضبط یا ارسال تنظیم کنید.</p></li><li><strong>متن را بازبینی کنید.</strong><p>متن نهایی و اولیه را مقایسه کنید و با دکمهٔ کپی، متن دلخواه را بردارید.</p></li></ol><div class="help-footnote">ضبط به اجازهٔ مرورگر نیاز دارد. اگر فایل ضبط‌شده بی‌صداست، میکروفن واقعی را از فهرست انتخاب کنید؛ هنگام صحبت باید نشانگر سطح صدا حرکت کند و «صدا دریافت می‌شود» نمایش داده شود. ضبط بدون حذف نویز و اکو انجام می‌شود. برای تست بدون میکروفن از نمونهٔ آماده استفاده کنید.</div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

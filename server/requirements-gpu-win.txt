@@ -1,0 +1,11 @@
+# Windows + NVIDIA GPU only: CUDA 12 runtime libraries shipped as wheels.
+# ctranslate2 (faster-whisper) needs cuDNN 9 and cuBLAS 12 at runtime; the
+# server loads these DLL directories itself (app/gpu_dlls.py), no system
+# CUDA toolkit install is required.
+#
+#   uv pip install -r requirements-gpu-win.txt
+#
+# Skip this file on CPU-only hosts (WHISPER_DEVICE=cpu).
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40
+nvidia-cuda-nvrtc-cu12==12.9.86

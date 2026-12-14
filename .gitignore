@@ -1,0 +1,12 @@
+.env
+*.db
+__pycache__/
+.venv/
+.pytest_cache/
+model-cache/
+**/bin/
+**/obj/
+**/TestResults/
+dist/
+.archify/
+benchmark-results/
